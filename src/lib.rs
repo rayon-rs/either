@@ -1,6 +1,32 @@
 //! The enum [`Either`] with variants `Left` and `Right` is a general purpose
 //! sum type with two cases.
 //!
+//! `Either` is a sum type: a value that is exactly one of two variants, each
+//! carrying its own value.
+//!
+//! The two variants can carry different types, or even the same type.
+//!
+//! When both variants contain iterators that yield the same item type,
+//! `Either` itself implements `Iterator` and avoids boxing.
+//!
+//! ```
+//! use either::Either;
+//!
+//! fn ids(end: u32, evens_only: bool) -> impl Iterator<Item = u32> {
+//!     if evens_only {
+//!         Either::Right((0..end).step_by(2))
+//!     } else {
+//!         Either::Left(0..end)
+//!     }
+//! }
+//!
+//! let all: Vec<u32> = ids(5, false).collect();
+//! assert_eq!(all, [0, 1, 2, 3, 4]);
+//!
+//! let evens: Vec<u32> = ids(5, true).collect();
+//! assert_eq!(evens, [0, 2, 4]);
+//! ```
+//!
 //! [`Either`]: enum.Either.html
 //!
 //! **Crate features:**
