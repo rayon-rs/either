@@ -8,6 +8,10 @@
 //! * `"std"`
 //!   Enabled by default. Disable to make the library `#![no_std]`.
 //!
+//! * `"arbitrary"`
+//!   Disabled by default. Derives `arbitrary::Arbitrary` for `Either` when both
+//!   variants implement it. Enables `std`.
+//!
 //! * `"serde"`
 //!   Disabled by default. Enable to `#[derive(Serialize, Deserialize)]` for `Either`
 //!
@@ -44,6 +48,7 @@ pub use crate::Either::{Left, Right};
 /// The `Either` type is symmetric and treats its variants the same way, without
 /// preference.
 /// (For representing success or error, use the regular `Result` enum instead.)
+#[cfg_attr(feature = "arbitrary", derive(arbitrary::Arbitrary))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Either<L, R> {
